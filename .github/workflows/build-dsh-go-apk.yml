@@ -94,3 +94,17 @@ jobs:
           path: app/**/*.apk
           if-no-files-found: warn
           retention-days: 14
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          APK=$(find app/build -name "*.apk" | grep arm64 | head -1)
+          if [ -z "$APK" ]; then APK=$(find app/build -name "*.apk" | head -1); fi
+          echo "APK=$APK"
+          if [ -n "$APK" ]; then
+            TAG="build-$(date +%Y%m%d-%H%M)"
+            gh release create "$TAG" --title "DSH-Go $TAG" --notes "auto build" 2>&1 | tail -2
+            gh release upload "$TAG" "$APK#dsh-go-arm64-debug.apk" --clobber 2>&1 | tail -2
+            echo "RELEASE_TAG=$TAG"
+          fi
