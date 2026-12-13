@@ -1,3 +1,6 @@
+permissions:
+  contents: write
+
 name: build-dsh-go-apk
 on:
   workflow_dispatch:
