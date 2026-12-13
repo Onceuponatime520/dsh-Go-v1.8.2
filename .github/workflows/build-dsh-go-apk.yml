@@ -35,6 +35,17 @@ jobs:
           channel: stable
           cache: true
 
+      - name: 缓存 NDK 与 Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            /usr/local/lib/android/sdk/ndk
+            /usr/local/lib/android/sdk/cmake
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: android-ndk28-gradle-${{ hashFiles('app/pubspec.lock') }}
+          restore-keys: android-ndk28-gradle-
+
       - name: 接受 Android 许可
         run: |
           SDK="${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
