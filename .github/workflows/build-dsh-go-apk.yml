@@ -76,9 +76,11 @@ jobs:
       - name: build
         working-directory: app
         run: |
-          echo "org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m" >> android/gradle.properties
+          echo "org.gradle.jvmargs=-Xmx2560m -XX:MaxMetaspaceSize=512m" >> android/gradle.properties
+          echo "kotlin.daemon.jvmargs=-Xmx3072m" >> android/gradle.properties
           echo "org.gradle.parallel=false" >> android/gradle.properties
           echo "org.gradle.workers.max=2" >> android/gradle.properties
+          echo "kotlin.incremental=false" >> android/gradle.properties
           df -h / | tail -1; free -h
           set +e
           flutter build apk --debug --target-platform android-arm64 --android-skip-build-dependency-validation 2>&1 | tail -50
