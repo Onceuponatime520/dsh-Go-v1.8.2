@@ -55,6 +55,18 @@ jobs:
       - name: 应用策略交换补丁
         run: python3 .github/patch-dshgo.py
 
+      - name: 合并 runtime
+        run: |
+          cd app/android/app/src/main/assets/runtime
+          if ls rootfs.part.* >/dev/null 2>&1; then
+            cat rootfs.part.* > rootfs-arm64-v8a.tar.xz
+            rm -f rootfs.part.*
+          fi
+          ls -lh
+          echo "expect: $(python3 -c "import json;print(json.load(open('manifest.json'))['rootfsBytes'])")"
+          echo "actual: $(stat -c %s rootfs-arm64-v8a.tar.xz)"
+          sha256sum rootfs-arm64-v8a.tar.xz
+
       - name: deps
         working-directory: app
         run: |
