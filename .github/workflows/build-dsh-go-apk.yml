@@ -68,7 +68,7 @@ jobs:
           echo "org.gradle.parallel=false" >> android/gradle.properties
           echo "org.gradle.workers.max=2" >> android/gradle.properties
           df -h / | tail -1; free -h
-          flutter build apk --release --target-platform android-arm64 --android-skip-build-dependency-validation
+          flutter build apk --debug --target-platform android-arm64 --android-skip-build-dependency-validation
           echo "== 找 apk =="
           find . -name "*.apk" -type f | head -10
           ls -lh build/app/outputs/flutter-apk/ 2>/dev/null
